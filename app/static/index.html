@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система мониторинга АКБ</title>
+    <link href="/static/styles.css" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22></text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Система мониторинга аккумуляторных батарей</h1>
+            <p class="subtitle">Мониторинг устройств и аккумуляторов в реальном времени</p>
+        </header>
+
+        <div class="stats" id="statsSection">
+            <div class="stat-card">
+                <h3>Всего устройств</h3>
+                <div class="value" id="totalDevices">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Всего АКБ</h3>
+                <div class="value" id="totalBatteries">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Активные устройства</h3>
+                <div class="value" id="activeDevices">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Слабые АКБ</h3>
+                <div class="value" id="lowCapacityBatteries">0</div>
+            </div>
+        </div>
+
+        <main>
+            <!-- Секция устройств -->
+            <section class="section">
+                <h2>📱 Управление устройствами</h2>
+                <form id="deviceForm" class="form-group">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="deviceName">Название устройства *</label>
+                            <input type="text" id="deviceName" required maxlength="255" placeholder="Введите название устройства">
+                        </div>
+                        <div class="form-group">
+                            <label for="deviceFirmware">Версия прошивки *</label>
+                            <input type="text" id="deviceFirmware" required maxlength="100" placeholder="Например: v1.0.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="deviceActive">Состояние</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="deviceActive" checked>
+                                <label for="deviceActive" class="checkbox-label">Активно</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">➕ Добавить устройство</button>
+                </form>
+
+                <div class="table-container">
+                    <table id="devicesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Прошивка</th>
+                                <th>Статус</th>
+                                <th>АКБ</th>
+                                <th>Дата создания</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="devicesTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #64748b;">
+                                    Загрузка устройств...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Секция аккумуляторов -->
+            <section class="section">
+                <h2>🔋 Управление аккумуляторами</h2>
+                <form id="batteryForm" class="form-group">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="batteryName">Название АКБ *</label>
+                            <input type="text" id="batteryName" required maxlength="255" placeholder="Введите название АКБ">
+                        </div>
+                        <div class="form-group">
+                            <label for="batteryVoltage">Напряжение (В) *</label>
+                            <input type="number" id="batteryVoltage" step="0.01" min="0.01" required placeholder="12.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="batteryCapacity">Емкость (%) *</label>
+                            <input type="number" id="batteryCapacity" step="0.1" min="0" max="100" required placeholder="85.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="batteryLife">Срок службы (дни) *</label>
+                            <input type="number" id="batteryLife" min="1" required placeholder="365">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">➕ Добавить АКБ</button>
+                </form>
+
+                <div class="table-container">
+                    <table id="batteriesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Напряжение</th>
+                                <th>Емкость</th>
+                                <th>Срок службы</th>
+                                <th>Дата создания</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="batteriesTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #64748b;">
+                                    Загрузка аккумуляторов...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Секция подключений -->
+            <section class="section">
+                <h2>🔌 Подключение АКБ к устройствам</h2>
+                <form id="connectionForm" class="form-group">
+                    <div class="form-row connection-form">
+                        <div class="form-group">
+                            <label for="connectionDevice">Устройство *</label>
+                            <select id="connectionDevice" required>
+                                <option value="">Выберите устройство</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="connectionBattery">Аккумулятор *</label>
+                            <select id="connectionBattery" required>
+                                <option value="">Выберите АКБ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button type="submit" class="btn-success">🔗 Подключить</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="info-box">
+                    <strong>⚠️ Ограничение:</strong> К одному устройству можно подключить не более 5 АКБ
+                </div>
+            </section>
+        </main>
+
+        <!-- Уведомления -->
+        <div id="notifications"></div>
+    </div>
+
+    <!-- Модальное окно для просмотра подключенных АКБ -->
+    <div id="batteriesModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Подключенные АКБ</h3>
+            <div id="modalBatteriesList"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
